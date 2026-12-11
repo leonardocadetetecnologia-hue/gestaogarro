@@ -38,6 +38,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules/.prisma ./node_modules/.prisma
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules/@prisma ./node_modules/@prisma
 USER nextjs
+# A imagem final só recebe as dependências rastreadas pelo Next.js.
+RUN node -e 'const PDFDocument = require("pdfkit"); const pdf = new PDFDocument(); pdf.resume(); pdf.end();'
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
   CMD node -e "const base=process.env.BASE_PATH||'';fetch('http://127.0.0.1:3000'+base+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

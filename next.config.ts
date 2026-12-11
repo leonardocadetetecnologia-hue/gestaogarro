@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
   },
   output: "standalone",
   serverExternalPackages: ["@prisma/client", "bcryptjs", "prisma", "pdfkit"],
+  outputFileTracingIncludes: {
+    // A rota compilada carrega o PDFKit via require, mesmo com a entrada ESM rastreada.
+    "/api/reports/delivery-statement/pdf": [
+      "./node_modules/pdfkit/js/pdfkit.js",
+      "./node_modules/pdfkit/js/standard-fonts/**/*.cjs",
+      "./node_modules/pdfkit/js/data/**/*",
+    ],
+  },
   poweredByHeader: false,
   experimental: {
     serverActions: {

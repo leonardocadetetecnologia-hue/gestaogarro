@@ -27,3 +27,5 @@ As migrations preservam os enums comerciais antigos, acrescentam as novas etapas
 Anexos de Script: testes cobrem TXT UTF-8/UTF-16, assinaturas DOC/PDF, extensão incompatível, nomes inseguros, vazio, limite de 10 MB, RBAC, origem HTTP e limite sem Content-Length. QA PostgreSQL confirma bytes após download, metadados filtrados e rollback dos bytes quando a auditoria falha.
 
 A exportação por demanda verifica a assinatura do arquivo PDF, o download como anexo privado, o período e os acessos por perfil. O editor só grava links e exporta entregáveis dentro da própria atribuição. O CRM cobre arquivo por oportunidade, restauração, isolamento por atendente, repetição da ação sem duplicar auditoria e preservação da agenda.
+
+O build da imagem final também carrega o PDFKit via CommonJS e gera um PDF mínimo com as dependências do Next.js standalone. Esse teste detecta a ausência da entrada usada em produção, mesmo quando os testes locais passam com todas as dependências instaladas.
